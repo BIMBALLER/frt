@@ -1,0 +1,208 @@
+:root {
+    --color-primary: #1A2A44; 
+    --color-accent: #00AAFF; 
+    --color-background: #F8F8F8;
+    --color-text: #333333;
+    --color-light-bg: #FFFFFF;
+    --border-radius-base: 8px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-background);
+}
+
+/* --- Navigation --- */
+.navbar {
+    background: var(--color-primary);
+    color: var(--color-light-bg);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo img {
+    width: 50px;
+    height: auto;
+    border-radius: var(--border-radius-base);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-links li a {
+    color: var(--color-light-bg);
+    text-decoration: none;
+    font-size: 1rem;
+    transition: color 0.3s;
+}
+
+.nav-links li a:hover {
+    color: var(--color-accent);
+}
+
+/* --- Contact Form --- */
+h1 {
+    font-size: 2.5rem;
+    color: var(--color-primary);
+    text-align: center;
+    margin: 3rem 0 2rem 0;
+    text-transform: uppercase;
+}
+
+.form-sub {
+    background-color: var(--color-light-bg);
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 2rem;
+    border-radius: var(--border-radius-base);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+input[type="text"], 
+input[type="email"], 
+textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: var(--border-radius-base);
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 5px rgba(0, 170, 255, 0.5);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.btn {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.btn button {
+    background: var(--color-accent);
+    color: var(--color-light-bg);
+    padding: 1rem 2.5rem;
+    border: none;
+    border-radius: 50px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    font-size: 1.1rem;
+}
+
+.btn button:hover {
+    background: #0077cc;
+    transform: translateY(-2px);
+}
+.menu-toggle {
+    display: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--color-light-bg, white); /* Uses white if root variable isn't set */
+    z-index: 9999; /* Higher z-index to ensure it's clickable */
+}
+/* --- Footer Consistency --- */
+.footer {
+    background: var(--color-primary);
+    color: var(--color-light-bg);
+    text-align: center;
+    padding: 2.5rem;
+    margin-top: 4rem; 
+  }
+  
+  .social-links {
+    margin-top: 1rem;
+  }
+  
+  .social-links a {
+    color: var(--color-light-bg);
+    margin: 0 1rem;
+    text-decoration: none;
+    font-size: 1.8rem;
+  }
+  
+  .social-links a:hover {
+    color: var(--color-accent);
+  }
+  @media (max-width: 768px) {
+    .navbar {
+        padding: 1rem 1.5rem;
+    }
+
+    /* Show the hamburger icon on mobile */
+    .menu-toggle {
+        display: block;
+    }
+
+    /* Hide links by default on mobile */
+    .nav-links {
+        position: absolute;
+        top: 100%; /* Position below the navbar */
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        background: var(--color-primary, #1A2A44); 
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.5);
+        height: 0; /* Initially hidden */
+        overflow: hidden;
+        transition: height 0.3s ease-in-out;
+        z-index: 999; /* Ensure menu is below the toggle, but above content */
+    }
+
+    /* When the 'active' class is toggled by JS, expand the menu */
+    .nav-links.active {
+        /* This is the total height needed to show all 4 links */
+        height: 180px; 
+        padding-bottom: 0.5rem;
+    }
+
+    .nav-links li {
+        text-align: center;
+        width: 100%;
+    }
+
+    .nav-links li a {
+        display: block;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .nav-links li:last-child a {
+        border-bottom: none;
+    }
+}

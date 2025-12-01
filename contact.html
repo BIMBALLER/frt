@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Eedreess Gadget</title>
+    <link rel="stylesheet" href="contact.css">
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css"
+    />
+</head>
+<body>
+   <nav class="navbar">
+    <div class="logo">
+        <img src="eedreess logo.jpg" alt="Eedreess Logo" />
+    </div>
+    
+    <ul class="nav-links" id="navLinks"> 
+        <li><a href="index.html">Home</a></li>
+        <li><a href="product.html">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+    
+    <div class="menu-toggle" id="menuToggle">
+        <i class="bx bx-menu"></i>
+    </div>
+</nav>
+    <h1>CONTACT US</h1>
+   
+   <div class="form-sub">
+    <form action="https://formspree.io/f/xvgaazaj" method="post" onsubmit="handleSubmit()">
+        <label for="name">Name</label>
+        <input type="text" name="text" id="name" required>
+        
+        <label for="email">Email</label>
+        <input type="email" name="email" id="email" required>
+        
+        <label for="comments">Comments</label>
+        <textarea name="comments" id="comments" placeholder="Leave A Note For Us" required></textarea>
+        
+        <div class="btn">
+            <button type="submit">Submit</button>
+        </div>
+    </form>
+   </div>
+
+    <footer class="footer">
+        <p>&copy; 2025 EedreessGadget. All rights reserved.</p>
+        <div class="social-links">
+            <a href="https://wa.link/z1c4tk"
+              ><i class="bx bxl-whatsapp bx-tada" style="color: #0af512"></i
+            ></a>
+            <a
+              href="https://www.instagram.com/eedreessgadgets?igsh=MTZ6OThrMzZkYmQ2ag%3D%3D&utm_source=qr"
+              ><i class="bx bxl-instagram-alt bx-tada" style="color: #e606f5"></i
+            ></a>
+          </div>
+    </footer>
+
+    <script>
+        function handleSubmit() {
+            // A simple confirmation message, Formspree handles the actual submission
+            alert("Thank you! Your message has been sent.");
+        };
+        document.getElementById('menuToggle').addEventListener('click', function() {
+        document.getElementById('navLinks').classList.toggle('active');
+    });
+    document.addEventListener('DOMContentLoaded', function() {
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        if (menuToggle && navLinks) {
+            menuToggle.addEventListener('click', function() {
+                navLinks.classList.toggle('active');
+            });
+        }
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessories Catalog - Eedreess Gadget</title>
+    <link rel="stylesheet" href="product.css">
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css"
+    />
+</head>
+<body>
+   <nav class="navbar">
+    <div class="logo">
+        <img src="eedreess logo.jpg" alt="Eedreess Logo" />
+    </div>
+    
+    <ul class="nav-links" id="navLinks"> 
+        <li><a href="index.html">Home</a></li>
+        <li><a href="product.html">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+    
+    <div class="menu-toggle" id="menuToggle">
+        <i class="bx bx-menu"></i>
+    </div>
+</nav>
+    <section class="products" id="products">
+        <h2>Gadgets & Accessories</h2>
+        <div class="search-container">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Filter accessories by name..."
+              aria-label="Filter products"
+            />
+          </div>
+        <div class="product-grid" id="productListing">
+            </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2025 EedreessGadget. All rights reserved.</p>
+        <div class="social-links">
+            <a href="https://wa.link/z1c4tk"
+              ><i class="bx bxl-whatsapp bx-tada" style="color: #0af512"></i
+            ></a>
+            <a
+              href="https://www.instagram.com/eedreessgadgets?igsh=MTZ6OThrMzZkYmQ2ag%3D%3D&utm_source=qr"
+              ><i class="bx bxl-instagram-alt bx-tada" style="color: #e606f5"></i
+            ></a>
+          </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const productListing = document.getElementById("productListing");
+            const searchInput = document.getElementById("searchInput");
+            let allAccessories = [];
+
+            function renderProducts(productsToDisplay) {
+                productListing.innerHTML = '';
+                if (productsToDisplay.length === 0) {
+                    productListing.innerHTML = '<p style="text-align: center; width: 100%; padding: 2rem;">No matching accessories found.</p>';
+                    return;
+                }
+                productsToDisplay.forEach(product => {
+                    const card = `
+                        <div class="product-card">
+                            <img src="${product.image}" alt="${product.name}">
+                            <h3>${product.name}</h3>
+                            <p class="price">#${product.price}</p>
+                            <a href="https://wa.link/z1c4tk" class="cta-button">Shop Now</a>
+                        </div>
+                    `;
+                    productListing.innerHTML += card;
+                });
+            }
+
+            fetch('products.json')
+                .then(response => response.json())
+                .then(data => {
+                    // Filter the master list to include everything EXCEPT mobile phones
+                    allAccessories = data.filter(p => p.category !== "Mobile Phones");
+                    renderProducts(allAccessories);
+                })
+                .catch(error => {
+                    console.error('Error loading accessories:', error);
+                    productListing.innerHTML = '<p style="color: red; padding: 2rem;">Error loading accessories. Check products.json path.</p>';
+                });
+
+            // Local search/filter functionality
+            searchInput.addEventListener("keyup", function () {
+                const filter = this.value.trim().toLowerCase();
+                const filteredProducts = allAccessories.filter(product => 
+                    product.name.toLowerCase().includes(filter) ||
+                    product.description.toLowerCase().includes(filter) ||
+                    product.category.toLowerCase().includes(filter)
+                );
+                renderProducts(filteredProducts);
+            });
+        });
+        document.getElementById('menuToggle').addEventListener('click', function() {
+        document.getElementById('navLinks').classList.toggle('active');
+    });
+    document.addEventListener('DOMContentLoaded', function() {
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        if (menuToggle && navLinks) {
+            menuToggle.addEventListener('click', function() {
+                navLinks.classList.toggle('active');
+            });
+        }
+    });
+    document.addEventListener('DOMContentLoaded', function() {
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        if (menuToggle && navLinks) {
+            menuToggle.addEventListener('click', function() {
+                navLinks.classList.toggle('active');
+            });
+        }
+    });
+    </script>
+</body>
+</html>

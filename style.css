@@ -1,0 +1,271 @@
+:root {
+    /* Color Palette */
+    --color-primary: #1A2A44; /* Dark Blue/Navy for headers and footers */
+    --color-accent: #00AAFF; /* Bright Cyan/Blue for CTAs and links */
+    --color-background: #F8F8F8; /* Light gray background */
+    --color-text: #333333; /* Dark text */
+    --color-light-bg: #FFFFFF; /* White for cards/sections */
+    --color-shadow: rgba(0, 0, 0, 0.15);
+    --border-radius-base: 8px;
+}
+  
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+  
+body {
+    font-family: "Poppins", sans-serif;
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-background);
+}
+
+/* --- Navigation --- */
+.navbar {
+    background: var(--color-primary);
+    color: var(--color-light-bg);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 6px var(--color-shadow);
+}
+  
+.logo img {
+    width: 50px; /* Consistent logo size */
+    height: auto;
+    border-radius: var(--border-radius-base);
+}
+  
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+  
+.nav-links li a {
+    color: var(--color-light-bg);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+  
+.nav-links li a:hover {
+    color: var(--color-accent);
+}
+
+/* --- Hero Section --- */
+.hero {
+    background: linear-gradient(rgba(26, 42, 68, 0.8), rgba(26, 42, 68, 0.8)),
+      url("hero-bg.jpg") no-repeat center center/cover;
+    color: var(--color-light-bg);
+    height: 60vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 8px 15px var(--color-shadow) inset;
+}
+  
+.hero-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+}
+  
+.hero-content p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    opacity: 0.8;
+}
+  
+.cta-button {
+    background: var(--color-accent);
+    color: var(--color-light-bg);
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    border-radius: 50px; /* Pill shape for CTA */
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: background 0.3s, transform 0.2s;
+    display: inline-block;
+}
+  
+.cta-button:hover {
+    background: #0077cc; /* Slightly darker accent */
+    transform: translateY(-2px);
+}
+
+/* --- Search & Product Grid (Index Page) --- */
+.search-section {
+    padding: 2.5rem 2rem;
+    background-color: var(--color-light-bg);
+}
+  
+.search-container {
+    width: 90%;
+    max-width: 700px;
+    margin: 0 auto 1.5rem auto;
+}
+  
+#searchInput {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    border: 2px solid var(--color-accent);
+    border-radius: 50px; /* Matches CTA radius */
+    font-size: 1rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+  
+#searchInput:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 10px rgba(0, 170, 255, 0.5);
+}
+
+.products {
+    padding: 3rem 2rem;
+    text-align: center;
+}
+  
+.products h2 {
+    font-size: 2.2rem;
+    color: var(--color-primary);
+    margin-bottom: 2.5rem;
+}
+  
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+  
+.product-card {
+    background: var(--color-light-bg);
+    border: 1px solid #e0e0e0;
+    border-radius: var(--border-radius-base);
+    padding: 1.5rem;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+  
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px var(--color-shadow);
+}
+  
+.product-card img {
+    max-width: 100%;
+    height: 180px; 
+    object-fit: contain;
+    border-radius: var(--border-radius-base);
+}
+  
+.product-card h3 {
+    font-size: 1.2rem;
+    margin: 1rem 0 0.5rem 0;
+    color: var(--color-primary);
+}
+  
+.product-card a {
+    color: var(--color-text);
+    text-decoration: none;
+    display: block; 
+}
+  
+.product-card p {
+    color: var(--color-accent);
+    font-weight: 700;
+    margin-top: 0.5rem;
+}
+.menu-toggle {
+    display: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--color-light-bg, white); /* Uses white if root variable isn't set */
+    z-index: 9999; /* Higher z-index to ensure it's clickable */
+}
+/* --- Footer --- */
+.footer {
+    background: var(--color-primary);
+    color: var(--color-light-bg);
+    text-align: center;
+    padding: 2.5rem;
+    margin-top: 4rem;
+}
+  
+.social-links {
+    margin-top: 1rem;
+}
+
+.social-links a {
+    color: var(--color-light-bg);
+    margin: 0 1rem;
+    text-decoration: none;
+    font-size: 1.8rem;
+    transition: color 0.3s;
+}
+  
+.social-links a:hover {
+    color: var(--color-accent);
+}
+
+ @media (max-width: 768px) {
+    .navbar {
+        padding: 1rem 1.5rem;
+    position: sticky; /* Or 'fixed' if you prefer */
+    top: 0;
+    z-index: 9999; 
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* Added shadow for visibility */
+
+    }
+
+    /* Show the hamburger icon on mobile */
+    .menu-toggle {
+        display: block;
+    }
+
+    /* Hide links by default on mobile */
+    .nav-links {
+        position: absolute;
+        top: 100%; /* Position below the navbar */
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        background: var(--color-primary, #1A2A44); 
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.5);
+        height: 0; /* Initially hidden */
+        overflow: hidden;
+        transition: height 0.3s ease-in-out;
+        z-index: 999; /* Ensure menu is below the toggle, but above content */
+    }
+
+    /* When the 'active' class is toggled by JS, expand the menu */
+    .nav-links.active {
+        /* This is the total height needed to show all 4 links */
+        height: 180px; 
+        padding-bottom: 0.5rem;
+    }
+
+    .nav-links li {
+        text-align: center;
+        width: 100%;
+    }
+
+    .nav-links li a {
+        display: block;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .nav-links li:last-child a {
+        border-bottom: none;
+    }
+}

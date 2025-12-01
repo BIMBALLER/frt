@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eedreess Gadget Store</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css"
+    />
+  </head>
+  <body>
+    <nav class="navbar">
+    <div class="logo">
+        <img src="eedreess logo.jpg" alt="Eedreess Logo" />
+    </div>
+    
+    <ul class="nav-links" id="navLinks"> 
+        <li><a href="index.html">Home</a></li>
+        <li><a href="product.html">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+    
+    <div class="menu-toggle" id="menuToggle">
+        <i class="bx bx-menu"></i>
+    </div>
+</nav>
+
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <h1>Upgrade Your Phone Game</h1>
+        <p>Shop the latest cases, chargers, and accessories for your device.</p>
+        <a href="https://wa.link/z1c4tk" class="cta-button">Shop Now</a>
+      </div>
+    </section>
+
+    <section class="search-section">
+      <div class="search-container">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search entire store for phones, chargers, and more..."
+          aria-label="Search products"
+        />
+      </div>
+
+      <div id="searchResults" class="product-grid" style="display: none">
+        </div>
+    </section>
+    <section class="products" id="products">
+      <h2>Featured Categories</h2>
+      <div class="product-grid" id="categoryGrid">
+        <div class="product-card">
+          <a href="proo.html">
+            <img
+              src="WhatsApp Image 2025-04-18 at 11.39.24_fbc27a94.jpg"
+              alt="Mobile Phones"
+            />
+            <h3>Mobile Phones</h3>
+          </a>
+        </div>
+        <div class="product-card">
+          <a href="product.html">
+            <img
+              src="WhatsApp Image 2025-04-18 at 11.39.25_5bd43fad.jpg"
+              alt="Wireless Earbuds"
+            />
+            <h3>Wireless Earbuds</h3>
+          </a>
+        </div>
+        <div class="product-card">
+          <a href="product.html">
+            <img
+              src="WhatsApp Image 2025-04-18 at 11.39.25_d9b847f4.jpg"
+              alt="Wireless Charger"
+            />
+            <h3>Wireless Charger</h3>
+          </a>
+        </div>
+        <div class="product-card">
+          <a href="product.html">
+            <img
+              src="WhatsApp Image 2025-04-18 at 11.39.25_d9b847f4.jpg"
+              alt="Tablets"
+            />
+            <h3>Tablets</h3>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>&copy; 2025 EedreessGadget. All rights reserved.</p>
+      <div class="social-links">
+        <a href="https://wa.link/z1c4tk"
+          ><i class="bx bxl-whatsapp bx-tada" style="color: #0af512"></i
+        ></a>
+        <a
+          href="https://www.instagram.com/eedreessgadgets?igsh=MTZ6OThrMzZkYmQ2ag%3D%3D&utm_source=qr"
+          ><i class="bx bxl-instagram-alt bx-tada" style="color: #e606f5"></i
+        ></a>
+      </div>
+    </footer>
+
+    <script>
+      // --- Menu Toggle Script ---
+      document.getElementById('menuToggle').addEventListener('click', function() {
+        document.getElementById('navLinks').classList.toggle('active');
+      });
+      // --- End Menu Toggle Script ---
+      
+      document.addEventListener("DOMContentLoaded", function () {
+        const searchInput = document.getElementById("searchInput");
+        const searchResultsContainer = document.getElementById("searchResults");
+        const categoryGrid = document.getElementById("categoryGrid");
+        let allProducts = [];
+
+        fetch("products.json")
+          .then(response => {
+              if (!response.ok) {
+                  throw new Error(`HTTP error! status: ${response.status}.`);
+              }
+              return response.json();
+          })
+          .then(data => {
+            allProducts = data;
+          })
+          .catch(error => {
+              console.error("Error loading products:", error);
+              searchResultsContainer.style.display = "block";
+              searchResultsContainer.innerHTML = 
+                  `<p style="text-align: center; color: red; padding: 2rem;">
+                      ERROR: Could not load product data. Check products.json path.
+                  </p>`;
+          });
+
+        searchInput.addEventListener("keyup", function () {
+          const filter = this.value.trim().toLowerCase();
+
+          if (filter.length < 2) {
+            searchResultsContainer.style.display = "none";
+            categoryGrid.style.display = "grid";
+            return;
+          }
+
+          categoryGrid.style.display = "none";
+
+          const results = allProducts.filter(
+            (product) =>
+              product.name.toLowerCase().includes(filter) ||
+              product.category.toLowerCase().includes(filter) ||
+              product.description.toLowerCase().includes(filter)
+          );
+
+          searchResultsContainer.innerHTML = "";
+          
+          if (results.length > 0) {
+            results.forEach((product) => {
+              // Note: All links go to proo.html for simplicity, but pass the product ID
+              const card = `
+                <div class="product-card">
+                    <a href="proo.html?id=${product.id}">
+                        <img src="${product.image}" alt="${product.name}" />
+                        <h3>${product.name}</h3>
+                        <p>#${product.price}</p>
+                    </a>
+                </div>
+              `;
+              searchResultsContainer.innerHTML += card;
+            });
+            searchResultsContainer.style.display = "grid";
+          } else {
+            searchResultsContainer.style.display = "block";
+            searchResultsContainer.innerHTML =
+              '<p style="text-align: center; color: var(--color-text); padding: 2rem;">No matching products found.</p>';
+          }
+        });
+      });
+      document.addEventListener('DOMContentLoaded', function() {
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        if (menuToggle && navLinks) {
+            menuToggle.addEventListener('click', function() {
+                navLinks.classList.toggle('active');
+            });
+        }
+    });
+    document.addEventListener('DOMContentLoaded', function() {
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        if (menuToggle && navLinks) {
+            menuToggle.addEventListener('click', function() {
+                navLinks.classList.toggle('active');
+            });
+        }
+    });
+    
+    </script>
+  </body>
+</html>

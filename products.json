@@ -1,0 +1,50 @@
+[
+  {
+    "id": "s22-256",
+    "name": "Samsung Galaxy S22 256GB",
+    "category": "Mobile Phones",
+    "price": "520,000",
+    "image": "s22 256gb.jpg",
+    "description": "Premium flagship smartphone with 256GB storage, great camera and performance."
+  },
+  {
+    "id": "ip11-128-pre",
+    "name": "Iphone 11 128GB PRE-OWNED",
+    "category": "Mobile Phones",
+    "price": "365,000",
+    "image": "IPHONE PRE-OWNED11 128GB .jpg",
+    "description": "High-quality, pre-owned iPhone 11 with 128GB capacity."
+  },
+  {
+    "id": "ip12pm-128-pre",
+    "name": "iPhone 12 Pro Max 128GB PRE-OWNED",
+    "category": "Mobile Phones",
+    "price": "655,000",
+    "image": "iPhone 12 Pro Max 128GB.jpg",
+    "description": "Excellent condition iPhone 12 Pro Max with powerful camera."
+  },
+  {
+    "id": "tws-v3",
+    "name": "TWS Wireless Earbuds Pro V3",
+    "category": "Wireless Earbuds",
+    "price": "45,000",
+    "image": "WhatsApp Image 2025-04-18 at 11.39.25_5bd43fad.jpg",
+    "description": "Noise-cancelling True Wireless Stereo earbuds, great for music."
+  },
+  {
+    "id": "qc-charge",
+    "name": "Fast Wireless Charging Pad",
+    "category": "Wireless Chargers",
+    "price": "22,000",
+    "image": "WhatsApp Image 2025-04-18 at 11.39.25_d9b847f4.jpg",
+    "description": "Quick charge wireless pad for Samsung and iPhone devices."
+  },
+  {
+    "id": "laptop-entry",
+    "name": "Budget Laptop 8GB RAM",
+    "category": "Laptops",
+    "price": "250,000",
+    "image": "WhatsApp Image 2025-04-18 at 11.39.25_16a33229.jpg",
+    "description": "Affordable laptop for student and office use."
+  }
+]
